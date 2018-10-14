@@ -1,1 +1,1 @@
-- [Get Started](https://github.com/attack-monkey/zeron/wiki)
+- [Get Started](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Started)
