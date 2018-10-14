@@ -32,16 +32,13 @@ Eg.
 
 ```javascript
 
-/* The component function is similar to document.querySelector('#' + socketId).innerHTML = myTemplate(), 
- * however `component` does a number of other things behind the scenes.
- *
- */
+// The component function loads myTemplate() into the DOM element with id="some-div", 
 
 component('some-div', myTemplate());
 
 ```
 
-It's also easy to see how a component could be made re-usable by allowing the caller to pass in a socketId as an argument.
+> It's easy to see how a component could be made re-usable by allowing the caller to pass in a socketId as an argument.
 
 ## Frontend as a Function
 
