@@ -39,7 +39,7 @@ import { childComponent } from './child/child.component';
 
 export function homeComponent() {
   component(
-    '#entry'),
+    'entry',
     template(getState()),
     bind: {
       changeGreeting: changeGreeting
@@ -72,7 +72,7 @@ import { childComponent } from './child/child.component';
 
 export function homeComponent() {
   component(
-    '#entry'),
+    'entry',
     template(getState()),
     bind: {
       changeGreeting: changeGreeting
