@@ -153,6 +153,4 @@ function component2() {
 
 ```
 
-Our application can now always manage fresh state.
-
 Our application as a function can now run, getting and setting state in one place. When an event occurs where our application needs to update, either our whole App-as-a-function can be recalled, or individual components can be recalled. This is essentially how Zeron works.
