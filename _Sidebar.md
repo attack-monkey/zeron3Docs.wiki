@@ -8,3 +8,4 @@
   - [Changing State](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-State)
 - [Store and State API](https://github.com/attack-monkey/zeron3Docs/wiki/Store-and-State-API)
 - [Routing](https://github.com/attack-monkey/zeron3Docs/wiki/Routing)
+- [Getting Functional](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Functional)
