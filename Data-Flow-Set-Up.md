@@ -12,7 +12,7 @@ Store is an array of state history with `store().get(0)` being the current state
 
 // index.ts
 
-import { store } from "zeron/functions/store.function";
+import { store } from "zeron";
 
 store().maxLength(2);
 
