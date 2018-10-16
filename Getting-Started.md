@@ -47,6 +47,24 @@ npm i zeron
 
 ```
 
+Within node_modules/zeron there is a starter pack directory.
+
+Move the contents of starter pack to the root of your application so that it looks like
+
+```
+- index.html
+- index.ts
+- preload-components.ts
+- /src
+  - /components
+    - /viewport
+      - viewport-component.ts
+      - viewport-template.ts
+
+```
+
+> This starter pack provides your application shell
+
 To run Zeron locally ...
 
 ```
@@ -63,27 +81,4 @@ npm run build
 
 ```
 
-Create an index.html
-
-```html
-
-<html>
-    <head>
-        <title>My Zeron project</title>
-    </head>
-    <body>
-        <!-- Your application's first component-socket -->
-        <div id="entry"></div>
-        
-        <!-- Call index.ts to boot up your javascript / typescript -->
-        <script src="./index.ts"></script> 
-    </body>
-</html>
-
-```
-
-
-
 ### Check out the [Docs](https://github.com/attack-monkey/zeron3Docs/wiki/Docs)
-
-### Check out the [Seed Project](https://github.com/attack-monkey/zeron-seed)
