@@ -7,11 +7,11 @@ It's common to see a file set up something like -
 
 /components
   /home
-    - home.component.ts
-    - template.ts
+    - entry.component.ts
+    - entry.template.ts
     /child
       - child.component.ts
-      - template.ts
+      - child.template.ts
   /shared
     /some-shared-component
       - some-shared-component.component.ts
@@ -22,14 +22,14 @@ Based on the above structure we can create a home component folder with componen
 
 ```javascript
 
-// home.component.ts
+// entry.component.ts
 
 import { component, getState } from "zeron";
-import template from './template';
+import template from './entry.template';
 
-export function homeComponent() {
+export function render() {
    component(
-      'entry-socket',
+      'entry',
       template(getState())
     );
 }
@@ -38,7 +38,7 @@ export function homeComponent() {
 
 ```javascript
 
-// template.ts
+// entry.template.ts
 
 export default(state) => {
   return `
@@ -48,26 +48,42 @@ export default(state) => {
 
 ```
 
-The `.component.ts` file, `component` takes in the socket and template as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket. It's common to pass current application state into the template function as is done above. To get the current application state, just use `getState()`.
+In the `.component.ts` file, the `component` function takes in the socket and template as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket. It's common to pass current application state into the template function as is done above. To get the current application state, just use `getState()`.
 
-Within `index.ts` now we just need to call our home component...
+Within `index.ts` we need to make some adjustments...
+
+We create an `async run function` that wraps our application, and we call it...
+We pre-load all components (which at the moment is only the entry-component).
+Finally we load the entry-component and render it.
+
+call our home component...
 
 ```javascript
 
 // index.ts
 
 ...
-import { homeComponent } from './components/home/home.component';
 
-debug().on();
+run();
 
-store().maxLength(2);
+async function run() {
+  
+  preLoadComponents({
+      'entry': import('./src/components/entry-component'),
+  });
 
-setState({
-  greeting: 'hello world'
-});
+  debug().on();
 
-homeComponent();
+  store().maxLength(2);
+
+  setState({
+    greeting: 'hello world'
+  });
+
+  const entryComponent = await loadComponent('entry-component');
+  entryComponent.render();
+}
+
 
 ```
 
@@ -105,7 +121,7 @@ import { childComponent } from './child/child.component';
 
 export function homeComponent() {
   component(
-    'entry-socket',
+    'entry',
     template(getState()), {
       next: () => {
         childComponent();
