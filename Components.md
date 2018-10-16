@@ -36,7 +36,7 @@ async function next() {
 
 ```
 
-In the `.component.ts` file, the `component` function takes in the socket, a template, and an options object as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket.
+The `component` function takes in the socket, a template, and an options object as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket.
 
 The first parameter (The socket or instance id) matches the id of DOM element that the component will get injected into. It can be statically set or passed in via the `render` function.
 
