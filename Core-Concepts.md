@@ -24,19 +24,26 @@ So using out of the box javascript we can inject values into our template easily
 
 > When using an editor like vscode, you can easily switch the language detection to html, allowing for all the same auto-complete features that you'd get with a `.html`.
 
-A component in Zeron basically consists of nesting a template in another html element (known as the socket).
+A component in Zeron consists of nesting a template in another html element.
+ 
+This is sometimes referred to as a socket <> component pattern where the parent html element is the socket, and the component slots into it.
 
 Eg.
 
 ```javascript
 
-// The component function loads myTemplate() into the DOM element with id="some-div", 
+// The component function loads myTemplate() into the DOM element with id="my-component", 
 
-component('some-div', myTemplate());
+component('my-component', myTemplate());
 
 ```
 
-> It's easy to see how a component could be made re-usable by allowing the caller to pass in a socketId as an argument.
+This element (or socket) id is also the name of the component instance.  
+So, the component instance called 'my-component' will try to load into a DOM element with that matching id.
+
+> It's easy to see how a component could be made re-usable by allowing the caller to pass in an id as an argument.
+
+----
 
 ## Frontend as a Function
 
