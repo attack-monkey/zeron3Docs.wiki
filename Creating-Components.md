@@ -102,30 +102,48 @@ export default(state) => {
 
 ```
 
-Add a `child` folder within the `home` component folder, again with a component file and template file.
+Add a `child` folder within the `entry` component folder, again with a component file and template file.
 
-To call the child component, first import it into the home component.
-`component` takes a third parameter - an options object.
-One of the options is `next` which takes a function as an argument.
-The function assigned to `next` fires after each time the component attempts to refresh.
-This is where we call any child components.
+Preload the new component in the index.ts file.
+
+In entry.component.ts, we need to add an options object to our `component`.
+
+```
+
+{
+    children: ['child'],
+    next: () => next()
+}
+
+```
+
+Let's have a look at the object...
+
+`children` tells the application that this component has one direct child component called 'child'.
+
+`next` tells the application to run the `next` function each time that the component tries to refresh.
+
+We add an `async function next()` which loads and renders the child component...
 
 ```javascript
 
-// home.component.ts
+// entry.component.ts
 
 ...
-import { childComponent } from './child/child.component';
 
-export function homeComponent() {
+export function render() {
   component(
     'entry',
     template(getState()), {
-      next: () => {
-        childComponent();
-      }
+      children: ['child'],
+      next: () => next()
     }
   );
+}
+
+async function next() {
+  const childComponent = await loadComponent('child');
+  childComponent.render();
 }
 
 ```
