@@ -91,4 +91,4 @@ async function next() {
 
 ```
 
-Now that looked at the basics - it's time to make our application dynamic.
+Now that we've looked at the basics - it's time to make our application dynamic.
