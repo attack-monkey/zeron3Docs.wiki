@@ -2,7 +2,7 @@
 - [Get Started](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Started)
 - [Core Concepts](https://github.com/attack-monkey/zeron3Docs/wiki/Core-Concepts)
 - [Safety First](https://github.com/attack-monkey/zeron3Docs/wiki/Safety-First)
-- [Tut: Hello World Hello Bob](https://github.com/attack-monkey/zeron3Docs/wiki/Hello-World-Hello-Bob)
+- [Tut: A Basic App](https://github.com/attack-monkey/zeron3Docs/wiki/A-Basic-App)
   - [Data Flow Set Up](https://github.com/attack-monkey/zeron3Docs/wiki/Data-Flow-Set-Up)
   - [Creating Components](https://github.com/attack-monkey/zeron3Docs/wiki/Creating-Components)
   - [Changing State](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-State)
