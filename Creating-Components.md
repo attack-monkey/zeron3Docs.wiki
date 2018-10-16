@@ -6,7 +6,7 @@ It's common to see a file set up something like -
 ```
 
 /components
-  /home
+  /entry
     - entry.component.ts
     - entry.template.ts
     /child
