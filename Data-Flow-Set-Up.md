@@ -29,7 +29,7 @@ async function run() {
 
 ```
 
-## State
+## State and Store
 
 Zeron stores state in one place; _the Store_
 
