@@ -101,9 +101,13 @@ In viewport.component.ts, we need to add the child component's instance id to `c
 
 Finally in the `next` function we need to load and render the child component.
 
+```javascript
+
 async function next() {
     const childComponent = await loadComponent('child-component');
     childComponent.render();
 };
+
+```
 
 Now that looked at the basics - it's time to make our application dynamic.
