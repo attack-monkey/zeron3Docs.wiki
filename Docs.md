@@ -3,7 +3,7 @@
 - [Safety First](https://github.com/attack-monkey/zeron3Docs/wiki/Safety-First)
 - [Tut: A Basic App](https://github.com/attack-monkey/zeron3Docs/wiki/A-Basic-App)
   - [Data Flow Set Up](https://github.com/attack-monkey/zeron3Docs/wiki/Data-Flow-Set-Up)
-  - [Creating Components](https://github.com/attack-monkey/zeron3Docs/wiki/Creating-Components)
+  - [Components](https://github.com/attack-monkey/zeron3Docs/wiki/Components)
   - [Changing State](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-State)
 - [Store and State API](https://github.com/attack-monkey/zeron3Docs/wiki/Store-and-State-API)
 - [Getting Functional](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Functional)
