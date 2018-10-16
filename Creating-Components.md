@@ -18,7 +18,7 @@ It's common to see a file set up something like -
       - template.ts
 ```
 
-Based on the above structure we can create a home component folder with component file and template inside...
+Based on the above structure we can create an entry component folder with component file and template inside...
 
 ```javascript
 
