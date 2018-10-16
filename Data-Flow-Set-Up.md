@@ -24,7 +24,7 @@ async function run() {
     setState({});
 
     const viewPortComponent = await loadComponent('viewport-component');
-    onRouteChange(viewPortComponent.render);
+    viewPortComponent.render();
 }
 
 ```
