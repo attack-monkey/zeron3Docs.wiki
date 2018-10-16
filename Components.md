@@ -36,25 +36,6 @@ async function next() {
 
 ```
 
-Each component should be it's own module - in it's own folder, created in `/src/components` directory.
-
-It's common to see a file set up something like -
-
-```
-
-/components
-  /entry
-    - viewport.component.ts
-    - viewport.template.ts
-    /child
-      - child.component.ts
-      - child.template.ts
-  /shared
-    /some-shared-component
-      - some-shared-component.component.ts
-      - template.ts
-```
-
 In the `.component.ts` file, the `component` function takes in the socket, a template, and an options object as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket.
 
 The first parameter (The socket or instance id) matches the id of DOM element that the component will get injected into. It can be statically set or passed in via the `render` function.
