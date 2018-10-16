@@ -55,69 +55,54 @@ It's common to see a file set up something like -
       - template.ts
 ```
 
-In the `.component.ts` file, the `component` function takes in the socket and template as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket.
+In the `.component.ts` file, the `component` function takes in the socket, a template, and an options object as arguments. Template is is simply a string of html (or a function that returns a string of html) and this is what gets injected into the socket.
+
+The first parameter (The socket or instance id) matches the id of DOM element that the component will get injected into. It can be statically set or passed in via the `render` function.
+
+The options object contains three main options...
+
+- children: Any direct child component needs to have it's instance id listed here so this parent component knows about them. Failing to do this can cause refreshing problems.
+
+- bind: This contains a map of any functions that get bound to events. We'll cover this shortly.
+
+- next: Each time the component tries to refresh, this function gets called. This is where any child components are loaded and rendered.
 
 ## Add a child component
 
-To add a child component to our home component, we first need to include a socket in the home `template.ts`...
+To add a child component to our viewport component, we first need to include a socket in the home `template.ts`...
 
 ```javascript
 
 // template.ts
 
-export default(state) => {
+export default() => {
   return `
-    <h1>${state.greeting}</h1>
     <div id="child"></div>
   `;
 }
 
 ```
 
-Add a `child` folder within the `entry` component folder, again with a component file and template file.
+Add a `child` folder within the `viewport` component folder, again with a component file and template file.
 
-Preload the new component in the index.ts file.
+Preload the new component in the preload-components.ts file.
 
-In entry.component.ts, we need to add an options object to our `component`.
+In viewport.component.ts, we need to add the child component's instance id to `children`.
 
 ```
 
 {
     children: ['child'],
+    bind: {},
     next: () => next()
 }
 
 ```
 
-Let's have a look at the object...
-
-`children` tells the application that this component has one direct child component called 'child'.
-
-`next` tells the application to run the `next` function each time that the component tries to refresh.
-
-We add an `async function next()` which loads and renders the child component...
-
-```javascript
-
-// entry.component.ts
-
-...
-
-export function render() {
-  component(
-    'entry',
-    template(getState()), {
-      children: ['child'],
-      next: () => next()
-    }
-  );
-}
+Finally in the `next` function we need to load and render the child component.
 
 async function next() {
-  const childComponent = await loadComponent('child');
-  childComponent.render();
-}
 
-```
+};
 
 Now that we've set up our basic data structure, and added some components - we should learn how to change the state of our application.
