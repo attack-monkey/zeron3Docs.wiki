@@ -56,8 +56,6 @@ We create an `async run function` that wraps our application, and we call it...
 We pre-load all components (which at the moment is only the entry-component).
 Finally we load the entry-component and render it.
 
-call our home component...
-
 ```javascript
 
 // index.ts
