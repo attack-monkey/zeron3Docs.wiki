@@ -1,6 +1,6 @@
 ## Javascript templating
 
-Most frontend frameworks invest a lot of energy into templates that bind to javascript in highly technical (*black magic*) ways. Zeron instead takes a different approach. Templates in Zeron are just javascript templates. 
+Templates in Zeron are just javascript templates...
 
 As in...
 
@@ -23,6 +23,10 @@ export function myTemplate (state) {
 So using out of the box javascript we can inject values into our template easily.
 
 > When using an editor like vscode, you can easily switch the language detection to html, allowing for all the same auto-complete features that you'd get with a `.html`.
+
+----
+
+## Components
 
 A component in Zeron consists of nesting a template in another html element.
  
