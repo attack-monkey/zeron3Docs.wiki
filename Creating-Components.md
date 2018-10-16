@@ -15,7 +15,28 @@ viewPortComponent.render();
 
 ```
 
-Each component should be it's own module - in it's own folder, created in `/components` directory.
+The preload-components.ts file imported the viewport component from src/components/viewport/viewport-component.ts and the file looks like...
+
+```javascript
+
+import { component } from 'zeron';
+import { viewportTemplate } from './viewport.template';
+
+export function render() {
+    component('viewport-component', viewportTemplate(), {
+        children: [],
+        bind: {},
+        next: () => next()
+    });
+}
+
+async function next() {
+
+};
+
+```
+
+Each component should be it's own module - in it's own folder, created in `/src/components` directory.
 
 It's common to see a file set up something like -
 
@@ -23,8 +44,8 @@ It's common to see a file set up something like -
 
 /components
   /entry
-    - entry.component.ts
-    - entry.template.ts
+    - viewport.component.ts
+    - viewport.template.ts
     /child
       - child.component.ts
       - child.template.ts
@@ -35,20 +56,6 @@ It's common to see a file set up something like -
 ```
 
 Based on the above structure we can create an entry component folder with component file and template inside...
-
-```javascript
-
-// entry.component.ts
-
-import { component, getState } from "zeron";
-import template from './entry.template';
-
-export function render() {
-   component(
-      'entry',
-      template(getState())
-    );
-}
 
 ```
 
