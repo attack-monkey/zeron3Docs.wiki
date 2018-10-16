@@ -77,7 +77,7 @@ To add a child component to our viewport component, we first need to include a s
 
 export default() => {
   return `
-    <div id="child"></div>
+    <div id="child-component"></div>
   `;
 }
 
@@ -92,7 +92,7 @@ In viewport.component.ts, we need to add the child component's instance id to `c
 ```
 
 {
-    children: ['child'],
+    children: ['child-component'],
     bind: {},
     next: () => next()
 }
@@ -102,7 +102,8 @@ In viewport.component.ts, we need to add the child component's instance id to `c
 Finally in the `next` function we need to load and render the child component.
 
 async function next() {
-
+    const childComponent = await loadComponent('child-component');
+    childComponent.render();
 };
 
-Now that we've set up our basic data structure, and added some components - we should learn how to change the state of our application.
+Now that looked at the basics - it's time to make our application dynamic.
