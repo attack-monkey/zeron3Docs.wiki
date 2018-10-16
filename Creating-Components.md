@@ -1,4 +1,20 @@
-In index.html we created a div with the id `entry`. This socket is where the first component gets injected. 
+> Make sure that you've gone through 'Getting Started' so you have a basic project set up, along with an index.html, index.ts, preload-components.ts, and src directory.
+
+If you've followed the getting started guide, you should have the above files and directories set up.
+
+In index.html there is a div with the id `viewport-component`. This socket is where the first component gets injected.
+
+index.ts contains a `preload` function which imports the preload-components file. In this file you will see that the viewport component has already been *dynamically imported*. Dynamic imports enables automatic code-splitting on our application for lighter faster load times. Preloading components also ensures that there are no circular dependencies.
+
+Back in index.ts you'll see that the viewport component is loaded and rendered...
+
+```javascript
+
+const viewPortComponent = await loadComponent('viewport-component');
+viewPortComponent.render();
+
+```
+
 Each component should be it's own module - in it's own folder, created in `/components` directory.
 
 It's common to see a file set up something like -
