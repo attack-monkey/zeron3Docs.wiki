@@ -10,8 +10,6 @@ export const myTemplate = `<h1>hello world<h1>`;
 
 ```
 
-It's not quite as magical as jsx or an angular template - but it's pretty easy to understand what's happening.
-
 To make it more dynamic, we can do this...
 
 ```javascript
