@@ -43,6 +43,11 @@ Next up, we want to load an initial state for an application. As an app grows, t
 
 ## Debug Mode
 
-While developing, it's a good idea to have debug mode on, so that whenever state is updated, it is logged to the console. You can also use `zeron.debug().log()` like you would `console.logs`, however when debugging is set to off, the logs won't print.
+While developing, it's a good idea to have debug mode on, so that whenever state is updated, it is logged to the console. Use `zeron.debug().log()` like you would `console.log()`. The difference being that when debugging is set to off, the logs won't print.
+
+Debug has two additional options.
+
+- onlyLogCurrentState (Default set to false) which logs the current state each time a state change occurs
+- logFullStore (Default set to true) which logs the full Store array each time that state changes.
 
 Now we're ready to look at our first component...
