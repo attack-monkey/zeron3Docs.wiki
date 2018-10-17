@@ -1,3 +1,9 @@
+---
+
+# In Progress...
+
+---
+
 ## Javascript templating
 
 Templates in Zeron are just javascript templates...
@@ -28,135 +34,171 @@ So using out of the box javascript we can inject values into our template easily
 
 ## Components
 
-A component in Zeron consists of nesting a template in another html element.
- 
-This is sometimes referred to as a socket <> component pattern where the parent html element is the socket, and the component slots into it.
+A Component can be loaded from a template like so...
 
-Eg.
+<div id="item-1" data-component="item-component"></div>
 
-```javascript
+This loads an instance of the item-component.
+The id (item-1) is the instance name.
 
-// The component function loads myTemplate() into the DOM element with id="my-component", 
+If we wanted to load two instances of the same component, this is as easy as...
 
-component('my-component', myTemplate());
+<div id="item-1" data-component="item-component"></div>
+<div id="item-2" data-component="item-component"></div>
 
-```
+If we want to pass different paramaters into each instance, we can do so like this...
 
-This element (or socket) id is also the name of the component instance.  
-So, the component instance called 'my-component' will try to load into a DOM element with that matching id.
+<div id="item-1" data-component="item-component" data-params="{'x': 42}"></div>
+<div id="item-2" data-component="item-component" data-params="{'x': 37}"></div>
 
-> It's easy to see how a component could be made re-usable by allowing the caller to pass in an id as an argument.
+For each component instance encountered, Zeron does the following:
+	- Looks up the component in preloaded-components.ts
+	- Runs the component's render function passing in a params object.
+	- The params object merges the instance name with the rest of the params to create objects that look like...
+	
+		// For instance item-1
+	
+		{
+			instance: 'item-1',
+			x: 42
+		}
+		
+		// And for instance item-2
+		
+		{
+			instance: 'item-2',
+			x: 37
+		}
 
-----
+item-component could something like this...
 
-## Frontend as a Function
-
-Take the following simple application.
-It is essentially just a function - that calls other functions in a nested way until the function is finished.
-
-That's all that Zeron is!
-
-```javascript
-
-myApp();
-
-function myApp() {
-    component1();
-    component2();
+export function render(params) {
+	return component(params.instance, `<p>x = ${params.x}</p>`)
 }
 
-function component1() {
-  	console.log('component 1');
-	component1Child1();
+So to create a new component, we just need to:
+Create the component file and add the component to preloaded-components.ts
+
+Now we can use the component anywhere in the application.
+
+Here's one we created earlier
+
+If you followed the getting started guide, you should already have a viewport component located in src/components/viewport/viewport.component.ts
+There is also an associated template that is imported into the component.
+This is where you can begin to add components to build out your application.
+
+To give components dynamic behaviour we bind functions to events.
+
+To do this we:
+- bind events to functions using data-on
+- pass in paramaters using data params
+
+E.g.
+
+export function render(params) {
+	return component(
+		params.instance, 
+		`
+			<p>x = ${params.x}</p>
+			<button data-on="{'click': 'sayGreeting'}" data-params="{'greeting': 'hello world'}">
+				press me
+			</button>
+		`,
+		{
+			bind: {
+				sayGreeting: sayGreeting
+			}
+		}
+	)
 }
 
-function component1Child1() {
-    console.log('component 1 - child 1');
+function sayGreeting(params) {
+	console.log(params.greeting)
 }
 
-function component2() {
-    console.log('component 2');
+The event object is also passed in through the params object.
+So the params object that sayGreeting recieves looks like...
+
+{
+	event: <eventObject>,
+	greeting: 'hello world'
 }
 
-```
+From the event object we can also get the element that the event was triggered from by using `event.target`
 
-We could at this stage pass state into the top level call and reference it throughout our app in a *stateless* way.
+To create an input field that updates some text within the same component we can do the following...
 
-```javascript
-
-myApp({message: 'hello'});
-
-function myApp(state) {
-    component1(state);
-    component2(state);
+export function render(params) {
+	if (!getState('greeting')) {
+		updateState('greeting', 'hello world');
+	}
+	return component(
+		params.instance, 
+		`
+			<p>${getState('greeting')}</p>
+			<input type="text" data-on="{'keypress': 'updateGreeting'}" />
+		`,
+		{
+			bind: {
+				updateGreeting: updateGreeting
+			}
+		}
+	)
 }
 
-function component1(state) {
-  	console.log(state.message + ' from component 1');
-	component1Child1(state);
+function updateGreeting(params) {
+	const newGreeting = getInput(params.event.target);
+	updateState('greeting', newGreeting);
+	render(params);
 }
 
-function component1Child1(state) {
-    console.log(state.message + ' component 1 - child 1');
+Here we have used the Store / State API to get and update the State's 'greeting' node.
+If 'greeting' hasn't been set yet, we first update it to be 'hello world'.
+We display this greeting between the <p> tags.
+From there on, whenever the user types into the text field, the 'greeting' node is updated, and the component is re-rendered.
+
+The finer detail...
+
+We use the getInput() utility to get the user input and escape it - so no malicious user input makes it to our functions.
+
+The Store / State API keeps state separated from components.
+In Zeron components should remain stateless and only use state passed in as a paramater or from getState.
+
+To re-render the component instance we just call the render function.
+We can also easily re-render any other component by loading the component and then calling it's render function...
+
+const comp = await loadComponent('some-component');
+const params = {
+	instance: 'item-2',
+	x: 88
+};
+comp.render(params);
+
+
+-----------
+
+## Routing
+
+Zeron uses push state routing, which is set up in index.ts by wrapping the viewport-component in an onRouteChange function.
+In the app replace <a> tags with <zeron-a> tags
+
+<zeron-a href="/about">click me</zeron-a>
+
+Then to handle the routing...
+
+<div id="main-router" component="main-router"></div>
+
+And the router component...
+
+export function render(params) {
+	const route = urlSegments(); // breaks the url into an array of url segments
+	const componentToLoad = router(route);
+	return component(params.instance, componentToLoad);
 }
 
-function component2(state) {
-    console.log(state.message + ' component 2');
+function router(route) {
+	return route[1] === 'about' ? 
+		`<div id="about-component" data-component="about-component"></div>` :
+		`<div id="home-component" data-component="home-component"></div>`
 }
 
-```
-
-However as soon as we start using asynchronous event handling - the stateless approach no longer works. That's because each closure that gets formed when binding an event to function captures state at that point in time. When the event fires, state elsewhere may have changed - but the closure doesn't know that and so passes stale state elsewhere in the app.
-
-Instead we can keep a single state instance outside of our core *Application as a function* and use a getter / setter approach to managing state.
-
-```javascript
-
-// ###### State Store ######
-
-let state = { message: 'hello' };
-function stateStore() {
-    const methods = {
-  	    get: () => state,
-        set: newState => {
-          state = newState;
-        }
-    };
-  	return methods;
-}
-
-// ## End State Store ######
-
-myApp();
-
-// ## App as a function ####
-
-function myApp() {
-    component1();
-    component2();
-}
-
-function component1() {
-  	console.log(stateStore().get().message + ' from component 1');
-	component1Child1();
-}
-
-function component1Child1() {
-    console.log(stateStore().get().message + ' component 1 - child 1');
-}
-
-function component2() {
-    console.log(stateStore().get().message + ' component 2');
-  
-    if (stateStore().get().message === 'hello') {
-      setTimeout(() => {
-        stateStore().set({message: 'good bye'});
-        myApp();
-      }, 1000);
-    }
-}
-
-
-```
-
-Our application as a function can now run, getting and setting state in one place. When an event occurs where our application needs to update, either our whole App-as-a-function can be recalled, or individual components can be recalled. This is essentially how Zeron works.
