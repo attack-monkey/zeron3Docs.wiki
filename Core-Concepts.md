@@ -87,7 +87,7 @@ For each component instance encountered, Zeron does the following:
 
 ```
 
-item-component could something like this...
+item-component could look something like this...
 
 ```javascript
 
