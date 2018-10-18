@@ -36,45 +36,65 @@ So using out of the box javascript we can inject values into our template easily
 
 A Component can be loaded from a template like so...
 
+```html
+
 <div id="item-1" data-component="item-component"></div>
+
+```
 
 This loads an instance of the item-component.
 The id (item-1) is the instance name.
 
 If we wanted to load two instances of the same component, this is as easy as...
 
+```html
+
 <div id="item-1" data-component="item-component"></div>
 <div id="item-2" data-component="item-component"></div>
 
+```
+
 If we want to pass different paramaters into each instance, we can do so like this...
+
+```html
 
 <div id="item-1" data-component="item-component" data-params="{'x': 42}"></div>
 <div id="item-2" data-component="item-component" data-params="{'x': 37}"></div>
+
+```
 
 For each component instance encountered, Zeron does the following:
 	- Looks up the component in preloaded-components.ts
 	- Runs the component's render function passing in a params object.
 	- The params object merges the instance name with the rest of the params to create objects that look like...
-	
-		// For instance item-1
-	
-		{
-			instance: 'item-1',
-			x: 42
-		}
-		
-		// And for instance item-2
-		
-		{
-			instance: 'item-2',
-			x: 37
-		}
+
+```javascript
+
+// For instance item-1
+
+{
+	instance: 'item-1',
+	x: 42
+}
+
+// And for instance item-2
+
+{
+	instance: 'item-2',
+	x: 37
+}
+
+```
 
 item-component could something like this...
+
+```javascript
 
 export function render(params) {
 	return component(params.instance, `<p>x = ${params.x}</p>`)
 }
+
+```
 
 So to create a new component, we just need to:
 Create the component file and add the component to preloaded-components.ts
@@ -94,6 +114,8 @@ To do this we:
 - pass in paramaters using data params
 
 E.g.
+
+```javascript
 
 export function render(params) {
 	return component(
@@ -116,17 +138,25 @@ function sayGreeting(params) {
 	console.log(params.greeting)
 }
 
+```
+
 The event object is also passed in through the params object.
 So the params object that sayGreeting recieves looks like...
+
+```
 
 {
 	event: <eventObject>,
 	greeting: 'hello world'
 }
 
+```
+
 From the event object we can also get the element that the event was triggered from by using `event.target`
 
 To create an input field that updates some text within the same component we can do the following...
+
+```javascript
 
 export function render(params) {
 	if (!getState('greeting')) {
@@ -152,6 +182,8 @@ function updateGreeting(params) {
 	render(params);
 }
 
+```
+
 Here we have used the Store / State API to get and update the State's 'greeting' node.
 If 'greeting' hasn't been set yet, we first update it to be 'hello world'.
 We display this greeting between the <p> tags.
@@ -167,6 +199,8 @@ In Zeron components should remain stateless and only use state passed in as a pa
 To re-render the component instance we just call the render function.
 We can also easily re-render any other component by loading the component and then calling it's render function...
 
+```javascript
+
 const comp = await loadComponent('some-component');
 const params = {
 	instance: 'item-2',
@@ -174,6 +208,7 @@ const params = {
 };
 comp.render(params);
 
+```
 
 -----------
 
@@ -182,13 +217,23 @@ comp.render(params);
 Zeron uses push state routing, which is set up in index.ts by wrapping the viewport-component in an onRouteChange function.
 In the app replace <a> tags with <zeron-a> tags
 
+```html
+
 <zeron-a href="/about">click me</zeron-a>
+
+```
 
 Then to handle the routing...
 
+```html
+
 <div id="main-router" component="main-router"></div>
 
+```
+
 And the router component...
+
+```javascript
 
 export function render(params) {
 	const route = urlSegments(); // breaks the url into an array of url segments
@@ -202,3 +247,4 @@ function router(route) {
 		`<div id="home-component" data-component="home-component"></div>`
 }
 
+```
