@@ -101,7 +101,7 @@ So to create a new component, we just need to create the component file and then
 
 Now we can use the component anywhere in the application.
 
-Here's one we created earlier
+### Here's one we created earlier
 
 If you followed the getting started guide, you should already have a viewport component located in src/components/viewport/viewport.component.ts
 There is also an associated template that is imported into the component.
