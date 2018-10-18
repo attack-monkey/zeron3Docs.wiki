@@ -107,6 +107,8 @@ If you followed the getting started guide, you should already have a viewport co
 There is also an associated template that is imported into the component.
 This is where you can begin to add components to build out your application.
 
+## Dynamic Behaviour (event binding)
+
 To give components dynamic behaviour we bind functions to events.
 
 To do this we:
@@ -155,6 +157,8 @@ So the params object that sayGreeting recieves looks like...
 
 From the event object we can also get the element that the event was triggered from by using `event.target`
 
+### A dynamic input field
+
 To create an input field that updates some text within the same component we can do the following...
 
 ```javascript
@@ -192,10 +196,15 @@ From there on, whenever the user types into the text field, the 'greeting' node 
 
 The finer detail...
 
+### getInput
 We use the getInput() utility to get the user input and escape it - so no malicious user input makes it to our functions.
+
+### Store / State API
 
 The Store / State API keeps state separated from components.
 In Zeron components should remain stateless and only use state passed in as a paramater or from getState.
+
+### (Re) rendering components
 
 To re-render the component instance we just call the render function.
 We can also easily re-render any other component by loading the component and then calling it's render function...
