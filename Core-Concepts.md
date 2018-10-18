@@ -64,9 +64,10 @@ If we want to pass different paramaters into each instance, we can do so like th
 ```
 
 For each component instance encountered, Zeron does the following:
-	- Looks up the component in preloaded-components.ts
-	- Runs the component's render function passing in a params object.
-	- The params object merges the instance name with the rest of the params to create objects that look like...
+
+- Looks up the component in preloaded-components.ts
+- Runs the component's render function passing in a params object.
+- The params object merges the instance name with the rest of the params to create objects that look like...
 
 ```javascript
 
@@ -110,6 +111,7 @@ This is where you can begin to add components to build out your application.
 To give components dynamic behaviour we bind functions to events.
 
 To do this we:
+
 - bind events to functions using data-on
 - pass in paramaters using data params
 
