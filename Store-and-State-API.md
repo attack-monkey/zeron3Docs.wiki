@@ -95,3 +95,96 @@ Then the new current state will be
 };
 
 ```
+
+## Arrays
+
+The State API can store arrays, however doesn't provide any special way of updating them.
+
+The preferred way of storing an array is as a key value map.
+
+Zeron provides a utlity function to convert arrays into a map...
+
+```javascript
+
+// This is a mixed type array.
+// The first item is just a string, whereas the second is an object.
+const arr = ['cat', {type: 'dinosaur', item: 't-rex'}];
+
+const myMap = arrayToMap(arr, item => {
+  return {
+    key: 'thing-' + genId(),
+    value: item
+  };
+});
+
+
+```
+
+`arrayToMap` takes an array, and a formatting function. Each `item` is then formatted and returned as a map containing 'key' and 'value'.
+
+`myMap` in the above, becomes
+
+```javascript
+
+{
+  "thing-1": {
+    "key": "thing-1",
+    "value": "cat"
+  },
+  "thing-2": {
+    "key": "thing-2",
+    value: {
+      "item": "t-rex",
+      "type": "dinosaur"
+    }
+  }
+}
+
+```
+
+To add an item to the map ... 
+
+```javascript
+
+const newItem = 'dog';
+
+iu(myMap, 'thing-' + genId(), newItem);
+
+```
+
+To get back to the original array, you can use 
+
+```javascript
+
+Object.keys(myMap).map(item => myMap[item].value);
+
+```
+
+To get the map keys...
+
+```javascript
+
+Object.keys(myMap);
+
+```
+
+There is also a function provided that is useful for writing lists in templates...
+
+```javascript
+
+const arr = ['cat', 'dog'];
+
+const myMap = arrayToMap(arr, item => {
+  return {
+    key: 'thing-' + genId(),
+    value: item
+  };
+});
+
+const myTemplate = `
+  <ul>
+  ${mapJoin(myMap, key => `<li>${key}: ${myMap[key].value}</li>`)}
+  </ul>
+`;
+
+```
