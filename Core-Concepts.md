@@ -4,6 +4,15 @@
 
 ---
 
+This page covers the core concepts of Zeron:
+
+- Templates
+- Components
+- Event Binding
+- Inputs
+- Store / State API
+- Routing
+
 ## Javascript templating
 
 Templates in Zeron are just javascript strings... or template strings
