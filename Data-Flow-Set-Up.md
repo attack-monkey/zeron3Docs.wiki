@@ -49,5 +49,3 @@ Debug has two additional options.
 
 - onlyLogCurrentState (Default set to false) which logs the current state each time a state change occurs
 - logFullStore (Default set to true) which logs the full Store array each time that state changes.
-
-Now we're ready to look at our first component...
