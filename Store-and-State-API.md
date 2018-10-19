@@ -162,7 +162,7 @@ const things = {
 
 updateState('things', things);
 
-const key = thing-' + genId();
+const key = 'thing-' + genId();
 const newItem = { key: key, value: 'dog'};
 
 updateState('things/' + key, newItem);
