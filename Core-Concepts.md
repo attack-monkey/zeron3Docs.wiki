@@ -1,9 +1,3 @@
----
-
-# In Progress...
-
----
-
 This page covers the core concepts of Zeron:
 
 - Templates
