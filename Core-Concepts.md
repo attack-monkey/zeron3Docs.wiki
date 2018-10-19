@@ -6,7 +6,7 @@
 
 ## Javascript templating
 
-Templates in Zeron are just javascript templates...
+Templates in Zeron are just javascript strings... or template strings
 
 As in...
 
@@ -16,13 +16,33 @@ export const myTemplate = `<h1>hello world<h1>`;
 
 ```
 
-To make it more dynamic, we can do this...
+Templates can therefore be functions that return a string...
 
 ```javascript
 
 export function myTemplate (state) {
   return `<h1>${state.message}<h1>`;
 }
+
+```
+
+... which makes them very composable
+
+```javascript
+
+const temp1 = (innerHTML) => `
+  <div id="some-component">
+    ${innerHTML}
+  </div>`;
+
+const temp2 = (innerHTML, classes) => `
+  <p class="${classes}">${innerHTML}</p>
+`;
+
+
+const myComposedTemplate = temp1(
+  temp2('hello world', 'bigText')
+);
 
 ```
 
@@ -52,7 +72,7 @@ If we wanted to load two instances of the same component, this is as easy as...
 
 ```
 
-If we want to pass different paramaters into each instance, we can do so like this...
+If we want to pass different parameters into each instance, we can do so like this...
 
 ```html
 
@@ -72,15 +92,15 @@ For each component instance encountered, Zeron does the following:
 // For instance item-1
 
 {
-	instance: 'item-1',
-	x: 42
+  instance: 'item-1',
+  x: 42
 }
 
 // And for instance item-2
 
 {
-	instance: 'item-2',
-	x: 37
+  instance: 'item-2',
+  x: 37
 }
 
 ```
@@ -90,7 +110,7 @@ item-component could look something like this...
 ```javascript
 
 export function render(params) {
-	return component(params.instance, `<p>x = ${params.x}</p>`)
+  return component(params.instance, `<p>x = ${params.x}</p>`)
 }
 
 ```
@@ -102,7 +122,9 @@ Now we can use the component anywhere in the application.
 ### Here's one we created earlier
 
 If you followed the getting started guide, you should already have a viewport component located in src/components/viewport/viewport.component.ts
+
 There is also an associated template that is imported into the component.
+
 This is where you can begin to add components to build out your application.
 
 ## Dynamic Behaviour (event binding)
@@ -112,31 +134,31 @@ To give components dynamic behaviour we bind functions to events.
 To do this we:
 
 - bind events to functions using data-on
-- pass in paramaters using data params
+- pass in parameters using data params
 
 E.g.
 
 ```javascript
 
 export function render(params) {
-	return component(
-		params.instance, 
-		`
-			<p>x = ${params.x}</p>
-			<button data-on="{'click': 'sayGreeting'}" data-params="{'greeting': 'hello world'}">
-				press me
-			</button>
-		`,
-		{
-			bind: {
-				sayGreeting: sayGreeting
-			}
-		}
-	)
+  return component(
+    params.instance, 
+    `
+      <p>x = ${params.x}</p>
+      <button data-on="{'click': 'sayGreeting'}" data-params="{'greeting': 'hello world'}">
+        press me
+      </button>
+    `,
+    {
+      bind: {
+        sayGreeting: sayGreeting
+      }
+    }
+  )
 }
 
 function sayGreeting(params) {
-	console.log(params.greeting)
+  console.log(params.greeting);
 }
 
 ```
@@ -147,8 +169,8 @@ So the params object that sayGreeting recieves looks like...
 ```
 
 {
-	event: <eventObject>,
-	greeting: 'hello world'
+  event: <eventObject>,
+  greeting: 'hello world'
 }
 
 ```
@@ -162,27 +184,27 @@ To create an input field that updates some text within the same component we can
 ```javascript
 
 export function render(params) {
-	if (!getState('greeting')) {
-		updateState('greeting', 'hello world');
-	}
-	return component(
-		params.instance, 
-		`
-			<p>${getState('greeting')}</p>
-			<input type="text" data-on="{'keypress': 'updateGreeting'}" />
-		`,
-		{
-			bind: {
-				updateGreeting: updateGreeting
-			}
-		}
-	)
+  if (!getState('greeting')) {
+    updateState('greeting', 'hello world');
+  }
+  return component(
+    params.instance, 
+    `
+      <p>${getState('greeting')}</p>
+      <input type="text" data-on="{'keypress': 'updateGreeting'}" />
+    `,
+    {
+      bind: {
+        updateGreeting: updateGreeting
+      }
+    }
+  )
 }
 
 function updateGreeting(params) {
-	const newGreeting = getInput(params.event.target);
-	updateState('greeting', newGreeting);
-	render(params);
+  const newGreeting = getInput(params.event.target);
+  updateState('greeting', newGreeting);
+  render(params);
 }
 
 ```
@@ -211,8 +233,8 @@ We can also easily re-render any other component by loading the component and th
 
 const comp = await loadComponent('some-component');
 const params = {
-	instance: 'item-2',
-	x: 88
+  instance: 'item-2',
+  x: 88
 };
 comp.render(params);
 
@@ -242,15 +264,15 @@ And the router component...
 ```javascript
 
 export function render(params) {
-	const route = urlSegments(); // breaks the url into an array of url segments
-	const componentToLoad = router(route);
-	return component(params.instance, componentToLoad);
+  const route = urlSegments(); // breaks the url into an array of url segments
+  const componentToLoad = router(route);
+  return component(params.instance, componentToLoad);
 }
 
 function router(route) {
-	return route[1] === 'about' ? 
-		`<div id="about-component" data-component="about-component"></div>` :
-		`<div id="home-component" data-component="home-component"></div>`
+  return route[1] === 'about' ? 
+    `<div id="about-component" data-component="about-component"></div>` :
+    `<div id="home-component" data-component="home-component"></div>`
 }
 
 ```
