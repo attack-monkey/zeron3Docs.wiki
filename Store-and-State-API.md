@@ -162,9 +162,10 @@ const things = {
 
 updateState('things', things);
 
-const newItem = 'dog';
+const key = thing-' + genId();
+const newItem = { key: key, value: 'dog'};
 
-updateState('things/thing-' + genId(), newItem);
+updateState('things/' + key, newItem);
 
 ```
 
@@ -173,6 +174,10 @@ To get back to the original array, you can use
 ```javascript
 
 Object.keys(myMap).map(item => myMap[item].value);
+
+// or if supported
+
+Object.values(myMap);
 
 ```
 
