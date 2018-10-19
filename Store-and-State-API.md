@@ -146,9 +146,25 @@ To add an item to the map ...
 
 ```javascript
 
+const things = {
+  "thing-1": {
+    "key": "thing-1",
+    "value": "cat"
+  },
+  "thing-2": {
+    "key": "thing-2",
+    value: {
+      "item": "t-rex",
+      "type": "dinosaur"
+    }
+  }
+};
+
+updateState('things', things);
+
 const newItem = 'dog';
 
-iu(myMap, 'thing-' + genId(), newItem);
+updateState('things/thing-' + genId(), newItem);
 
 ```
 
