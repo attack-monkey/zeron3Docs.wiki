@@ -211,7 +211,7 @@ function updateGreeting(params) {
 
 Here we have used the Store / State API to get and update the State's 'greeting' node.
 If 'greeting' hasn't been set yet, we first update it to be 'hello world'.
-We display this greeting between the <p> tags.
+We display this greeting between the `<p>` tags.
 From there on, whenever the user types into the text field, the 'greeting' node is updated, and the component is re-rendered.
 
 The finer detail...
@@ -243,7 +243,7 @@ comp.render(params);
 ## Routing
 
 Zeron uses push state routing, which is set up in index.ts by wrapping the viewport-component in an onRouteChange function.
-In the app replace <a> tags with <zeron-a> tags
+In the app replace `<a>` tags with `<zeron-a>` tags
 
 ```html
 
