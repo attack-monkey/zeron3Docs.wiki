@@ -1,11 +1,9 @@
 - [Get Started](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Started)
 - [Core Concepts](https://github.com/attack-monkey/zeron3Docs/wiki/Core-Concepts)
 - [Safety First](https://github.com/attack-monkey/zeron3Docs/wiki/Safety-First)
-- [Tut: A Basic App](https://github.com/attack-monkey/zeron3Docs/wiki/A-Basic-App)
-  - [Data Flow Set Up](https://github.com/attack-monkey/zeron3Docs/wiki/Data-Flow-Set-Up)
-  - [Components](https://github.com/attack-monkey/zeron3Docs/wiki/Components)
-  - [Changing State](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-State)
+- [Data Flow Set Up](https://github.com/attack-monkey/zeron3Docs/wiki/Data-Flow-Set-Up)
 - [Store and State API](https://github.com/attack-monkey/zeron3Docs/wiki/Store-and-State-API)
 - [Getting Functional](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Functional)
+- [DOM direct changes](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-the-DOM-directly)
 - Articles
   - [Immutable State Stores](https://github.com/attack-monkey/zeron3Docs/wiki/Immutable-State-Stores)
