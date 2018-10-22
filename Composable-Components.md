@@ -1,0 +1,3 @@
+As well as templates being composable, so are components...
+
+A composable component is a component that can be built by passing in other components as arguments.
