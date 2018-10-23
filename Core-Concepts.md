@@ -162,14 +162,14 @@ export function render(params) {
   )
 }
 
-function sayGreeting(params) {
+function sayGreeting(eventParams) {
   console.log(params.greeting);
 }
 
 ```
 
-The event object is also passed in through the params object.
-So the params object that sayGreeting recieves looks like...
+The event object is also passed in through the eventParams object.
+So the eventParams object that sayGreeting recieves looks like...
 
 ```
 
@@ -196,7 +196,7 @@ export function render(params) {
     params.instance, 
     `
       <p>${getState('greeting')}</p>
-      <input type="text" data-on="{'keypress': 'updateGreeting'}" />
+      <input type="text" data-on="{'keypress': 'updateGreeting', 'instanceParams': '${params}' }" />
     `,
     {
       bind: {
@@ -206,10 +206,10 @@ export function render(params) {
   )
 }
 
-function updateGreeting(params) {
-  const newGreeting = getInput(params.event.target);
+function updateGreeting(eventParams) {
+  const newGreeting = getInput(eventParams.event.target);
   updateState('greeting', newGreeting);
-  render(params);
+  render(eventParams.instanceParams); // note we've passed through the instance params to render the instance correctly.
 }
 
 ```
