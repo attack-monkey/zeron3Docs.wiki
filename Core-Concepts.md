@@ -245,6 +245,8 @@ comp.render(params);
 
 ```
 
+> IMPORTANT - While a component's render function takes a `params` object - be careful not to overuse this functionality. If many other components call the component and you decide to change the required params, all the callers will have to be updated. This can be tedious. Usually state information is stored using the State / Store API as this separates state from function.
+
 ## Routing
 
 Zeron uses push state routing, which is set up in index.ts by wrapping the viewport-component in an onRouteChange function.
