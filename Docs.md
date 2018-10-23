@@ -5,5 +5,6 @@
 - [Store and State API](https://github.com/attack-monkey/zeron3Docs/wiki/Store-and-State-API)
 - [Getting Functional](https://github.com/attack-monkey/zeron3Docs/wiki/Getting-Functional)
 - [DOM direct changes](https://github.com/attack-monkey/zeron3Docs/wiki/Changing-the-DOM-directly)
+- [Composable Components](https://github.com/attack-monkey/zeron3Docs/wiki/Composable-Components)
 - Articles
   - [Immutable State Stores](https://github.com/attack-monkey/zeron3Docs/wiki/Immutable-State-Stores)
