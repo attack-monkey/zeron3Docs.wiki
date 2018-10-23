@@ -138,8 +138,8 @@ To give components dynamic behaviour we bind functions to events.
 
 To do this we:
 
-- bind events to functions using data-on
-- pass in parameters using data params
+- bind events to functions using `data-on`
+- pass in parameters using `data-params`
 
 E.g.
 
