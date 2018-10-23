@@ -118,7 +118,9 @@ export function render(params) {
 
 ```
 
-So to create a new component, we just need to create the component file and then add the component to preloaded-components.ts
+To create a new component:
+1. create the component file
+2. Add the component to `preloaded-components.ts`
 
 Now we can use the component anywhere in the application.
 
