@@ -25,14 +25,14 @@ export function render(params) {
   return component(params.instance, `
     <div>
       <h1>Injected component below...</h1>
-      <div id="${innerComponent.instance}"></div>
+      <div id="${params.innerComponent.instance}"></div>
     </div>
   `,{
-    children: [innerComponent.instance],
+    children: [params.innerComponent.instance],
     next: async() => {
-      const comp = await loadComponent(innerComponent.component);
+      const comp = await loadComponent(params.innerComponent.component);
       comp.render({
-        instance: innerComponent.instance
+        instance: params.innerComponent.instance
       })
     }
   })
