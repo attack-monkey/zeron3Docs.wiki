@@ -49,6 +49,16 @@ const myComposedTemplate = temp1(
 
 ```
 
+Te above turns into
+
+```html
+
+<div id="some-component">
+  <p class="bigText">hello world</p>
+</div>
+  
+```
+
 So using out of the box javascript we can inject values into our template easily.
 
 > When using an editor like vscode, you can easily switch the language detection to html, allowing for all the same auto-complete features that you'd get with a `.html`.
