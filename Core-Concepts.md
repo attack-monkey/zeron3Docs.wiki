@@ -173,7 +173,7 @@ export function render(params) {
 }
 
 function sayGreeting(eventParams) {
-  console.log(params.greeting);
+  console.log(eventParams.greeting);
 }
 
 ```
