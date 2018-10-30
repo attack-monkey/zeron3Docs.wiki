@@ -49,7 +49,7 @@ const myComposedTemplate = temp1(
 
 ```
 
-Te above turns into
+The above turns into
 
 ```html
 
